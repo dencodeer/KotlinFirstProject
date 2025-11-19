@@ -31,10 +31,10 @@ class FormFragment : Fragment() {
             val email = binding.etEmail.text.toString()
 
             if (firstName.isNotEmpty() && lastName.isNotEmpty() && email.isNotEmpty()) {
-                Snackbar.make(view, "Данные отправлены!", Snackbar.LENGTH_SHORT).show()
+                Snackbar.make(view, getString(R.string.data_sent), Snackbar.LENGTH_SHORT).show()
                 clearForm()
             } else {
-                Snackbar.make(view, "Заполните все поля", Snackbar.LENGTH_SHORT).show()
+                Snackbar.make(view, getString(R.string.fill_all_fields), Snackbar.LENGTH_SHORT).show()
             }
         }
     }

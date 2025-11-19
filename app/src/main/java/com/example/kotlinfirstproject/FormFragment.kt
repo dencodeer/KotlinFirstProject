@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.example.kotlinfirstproject.databinding.FragmentFormBinding
 import com.google.android.material.snackbar.Snackbar
+import androidx.navigation.fragment.findNavController
 
 class FormFragment : Fragment() {
 
@@ -33,6 +34,8 @@ class FormFragment : Fragment() {
             if (firstName.isNotEmpty() && lastName.isNotEmpty() && email.isNotEmpty()) {
                 Snackbar.make(view, getString(R.string.data_sent), Snackbar.LENGTH_SHORT).show()
                 clearForm()
+
+                findNavController().navigate(R.id.action_registrationFragment_to_quizFragment)
             } else {
                 Snackbar.make(view, getString(R.string.fill_all_fields), Snackbar.LENGTH_SHORT).show()
             }

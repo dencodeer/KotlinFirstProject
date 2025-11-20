@@ -34,30 +34,42 @@ class ResultsFragment : Fragment() {
         val score = sharedPreferences.getInt("quiz_score", 0)
         val totalQuestions = sharedPreferences.getInt("total_questions", 5)
 
+        val resultMessage = getResultMessage(score, totalQuestions)
+
         val resultText = """
             $userName, ваш результат теста:
             
             Правильных ответов: $score из $totalQuestions
             
-            ${getResultMessage(score, totalQuestions)}
+            $resultMessage
         """.trimIndent()
 
         binding.tvResults.text = resultText
+
+        setupLottieAnimation(score, totalQuestions)
 
         binding.btnRestart.setOnClickListener {
             findNavController().navigate(R.id.action_resultsFragment_to_registrationFragment)
         }
     }
 
+    private fun setupLottieAnimation(score: Int, total: Int) {
+        val percentage = score.toDouble() / total.toDouble() * 100
+
+        binding.lottieResults.setAnimation(R.raw.success)
+        binding.lottieResults.playAnimation()
+    }
+
     private fun getResultMessage(score: Int, total: Int): String {
         val percentage = score.toDouble() / total.toDouble() * 100
         return when {
-            percentage >= 80 -> "Отличный результат! Вы хорошо знаете Kotlin!"
-            percentage >= 60 -> "Хороший результат! Есть что повторить."
-            percentage >= 40 -> "Неплохо, но нужно больше практики!"
-            else -> "Пора изучать Kotlin более внимательно!"
+            percentage >= 80 -> "Отличный результат! Вы хорошо знаете Kotlin! 🎉"
+            percentage >= 60 -> "Хороший результат! Есть что повторить. 👍"
+            percentage >= 40 -> "Неплохо, но нужно больше практики! 📚"
+            else -> "Пора изучать Kotlin более внимательно! 💪"
         }
     }
+
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

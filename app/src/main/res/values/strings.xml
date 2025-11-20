@@ -13,4 +13,6 @@
     <string name="results_title">Результаты</string>
     <string name="next_question">Следующий вопрос</string>
     <string name="show_results">Показать результаты</string>
+    <string name="welcome_animation_description">Анимация приветствия</string>
+    <string name="results_animation_description">Анимация результатов</string>
 </resources>

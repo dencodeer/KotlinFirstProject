@@ -7,7 +7,15 @@
     android:padding="@dimen/padding_standard"
     android:gravity="center"
     android:background="?attr/colorSurface">
-
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/lottieResults"
+        android:layout_width="200dp"
+        android:layout_height="150dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="@dimen/padding_large"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="false"
+        android:contentDescription="@string/results_animation_description" />
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

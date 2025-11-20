@@ -29,15 +29,35 @@ class ResultsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         sharedPreferences = requireActivity().getSharedPreferences("app_prefs", Context.MODE_PRIVATE)
-        
+
         val userName = sharedPreferences.getString("user_name", "Пользователь")
-        binding.tvResults.text = "$userName, здесь будут ваши результаты теста!"
+        val score = sharedPreferences.getInt("quiz_score", 0)
+        val totalQuestions = sharedPreferences.getInt("total_questions", 5)
+
+        val resultText = """
+            $userName, ваш результат теста:
+            
+            Правильных ответов: $score из $totalQuestions
+            
+            ${getResultMessage(score, totalQuestions)}
+        """.trimIndent()
+
+        binding.tvResults.text = resultText
 
         binding.btnRestart.setOnClickListener {
             findNavController().navigate(R.id.action_resultsFragment_to_registrationFragment)
         }
     }
 
+    private fun getResultMessage(score: Int, total: Int): String {
+        val percentage = score.toDouble() / total.toDouble() * 100
+        return when {
+            percentage >= 80 -> "Отличный результат! Вы хорошо знаете Kotlin!"
+            percentage >= 60 -> "Хороший результат! Есть что повторить."
+            percentage >= 40 -> "Неплохо, но нужно больше практики!"
+            else -> "Пора изучать Kotlin более внимательно!"
+        }
+    }
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

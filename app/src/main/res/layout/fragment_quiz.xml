@@ -21,6 +21,17 @@
             android:textAlignment="center"
             android:textColor="?attr/colorOnSurface" />
 
+        <!-- Добавьте этот TextView для приветствия -->
+        <TextView
+            android:id="@+id/tvWelcome"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/padding_large"
+            android:text="Добро пожаловать!"
+            android:textSize="@dimen/text_size_medium"
+            android:textAlignment="center"
+            android:textColor="?attr/colorOnSurface" />
+
         <TextView
             android:id="@+id/tvQuestion"
             android:layout_width="match_parent"

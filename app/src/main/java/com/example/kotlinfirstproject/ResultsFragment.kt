@@ -56,8 +56,16 @@ class ResultsFragment : Fragment() {
     private fun setupLottieAnimation(score: Int, total: Int) {
         val percentage = score.toDouble() / total.toDouble() * 100
 
-        binding.lottieResults.setAnimation(R.raw.success)
-        binding.lottieResults.playAnimation()
+        when {
+            percentage >= 60 -> {
+                binding.lottieResults.setAnimation(R.raw.success)
+                binding.lottieResults.playAnimation()
+            }
+            else -> {
+                binding.lottieResults.setAnimation(R.raw.failure)
+                binding.lottieResults.playAnimation()
+            }
+        }
     }
 
     private fun getResultMessage(score: Int, total: Int): String {

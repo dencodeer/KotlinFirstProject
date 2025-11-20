@@ -48,7 +48,7 @@ class DatabaseInitializer(private val context: Context) {
                         option2 = "Поддерживается повышение функциональности любых классов без необходимости описания новых классов",
                         option3 = "Компилируется в байткод JVM или в JavaScript посредством LLVM",
                         option4 = "Более громоздкий программный код, по сравнению с языками-предшественниками",
-                        correctAnswer = 3 // Правильные ответы: 1 и 3
+                        correctAnswer = 3
                     ),
                     Question(
                         id = 5,
